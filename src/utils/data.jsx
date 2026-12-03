@@ -145,7 +145,7 @@ export const bios = [
     id: 3,
     icon: <FaPaperPlane />,
     key: "Email",
-    value: "hamzaazharmuhammad@gmail.com",
+    value: "ha741252@gmail.com",
   },
 ];
 
@@ -435,7 +435,7 @@ export const contacts = [
   {
     id: 2,
     icon: <FaPaperPlane />,
-    infoText: "hamzaazharmuhammad@gmail.com",
+    infoText: "ha741252@gmail.com",
   },
   {
     id: 3,

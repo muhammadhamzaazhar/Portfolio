@@ -1,0 +1,60 @@
+@use "../../styles/tokens" as *;
+
+.education__grid {
+  display: grid;
+  gap: 20px;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include lg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 100% 0, accent(0.08), transparent 40%),
+    linear-gradient(135deg, #0a0b14, #0b0d10);
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+    border: 1px solid accent-2(0.35);
+    border-radius: 12px;
+    background: accent-2(0.1);
+    color: color-mix(in srgb, var(--accent-2) 70%, #fff);
+    font-size: 1.2rem;
+  }
+
+  &__degree {
+    font-size: 1.15rem;
+  }
+
+  &__school {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  &__details {
+    margin-top: 10px;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+  }
+
+  &__period {
+    margin-top: auto;
+    padding-top: 22px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+}

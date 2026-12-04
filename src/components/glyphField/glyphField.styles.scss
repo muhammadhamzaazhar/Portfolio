@@ -1,0 +1,59 @@
+@use "../../styles/tokens" as *;
+
+.glyph-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.22;
+  contain: paint;
+  mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 84%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 84%, transparent);
+
+  @include lg {
+    display: block;
+  }
+
+  @include reduced-motion {
+    display: none;
+  }
+
+  span {
+    position: absolute;
+    top: 0;
+    width: 1em;
+    color: var(--accent);
+    font: 12px/1.5 var(--font-mono);
+    letter-spacing: 0.22em;
+    text-align: center;
+    text-shadow:
+      0 0 6px var(--accent),
+      0 0 16px accent(0.5);
+    writing-mode: vertical-rl;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: glyph-drift linear infinite;
+  }
+}
+
+@keyframes glyph-drift {
+  0% {
+    transform: translateY(-35vh);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translateY(115vh);
+    opacity: 0;
+  }
+}

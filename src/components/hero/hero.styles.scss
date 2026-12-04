@@ -1,0 +1,486 @@
+@use "../../styles/tokens" as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 120px 0 96px;
+
+  @include lg {
+    padding: 110px 0 90px;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background:
+      radial-gradient(circle at 72% 44%, accent-2(0.17), transparent 30%),
+      radial-gradient(circle at 70% 50%, accent(0.08), transparent 42%),
+      radial-gradient(circle at 10% 90%, accent-2(0.06), transparent 35%),
+      linear-gradient(180deg, #020305 0%, #000 72%);
+  }
+
+  &__grid-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(ellipse 70% 60% at 65% 45%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 65% 45%, #000 20%, transparent 75%);
+  }
+
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+
+    &.is-loaded {
+      opacity: 1;
+    }
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(0deg, #000 0%, transparent 22%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 70%);
+
+    @include below-lg {
+      background:
+        linear-gradient(0deg, #000 0%, transparent 25%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.2) 60%);
+    }
+  }
+
+  &__layout {
+    display: grid;
+    align-items: center;
+    gap: 64px;
+
+    @include lg {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+    }
+  }
+
+  &__content {
+    position: relative;
+    max-width: 680px;
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: var(--accent);
+    @include mono-label;
+  }
+
+  &__eyebrow-line {
+    width: 34px;
+    height: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  &__name {
+    padding-bottom: 0.08em;
+    font-size: clamp(3rem, 9vw, 5.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    color: var(--text);
+    background: linear-gradient(
+      100deg,
+      var(--accent) 0%,
+      color-mix(in srgb, var(--accent) 35%, #fff) 24%,
+      #f2f6f8 44%,
+      color-mix(in srgb, var(--accent-2) 60%, #fff) 70%,
+      var(--accent-2) 100%
+    );
+    background-size: 170% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 28px accent(0.14));
+    animation: hero-sheen 9s ease-in-out infinite;
+  }
+
+  &__role {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 2.6rem;
+    margin-top: 26px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+    text-shadow: 0 0 24px rgba(255, 255, 255, 0.12);
+  }
+
+  &__prompt {
+    color: var(--accent);
+  }
+
+  &__bio {
+    max-width: 600px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+
+    @include md {
+      font-size: 1.1rem;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--muted);
+      font-size: 1.05rem;
+      transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+      @include hover {
+        color: var(--accent);
+        border-color: accent(0.45);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px accent(0.15);
+      }
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, max-content));
+    gap: 14px 28px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+
+    @include sm {
+      gap: 14px 40px;
+    }
+
+    li {
+      display: grid;
+      gap: 4px;
+    }
+
+    strong {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+
+      @include sm {
+        font-size: 2rem;
+      }
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    li > span {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+  }
+
+  &__visual {
+    display: grid;
+    place-items: center;
+  }
+
+  &__scroll {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    display: none;
+    width: 26px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    transform: translateX(-50%);
+
+    @include lg {
+      display: block;
+    }
+
+    span {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 3px;
+      height: 8px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      transform: translateX(-50%);
+      animation: scroll-cue 1.8s ease-in-out infinite;
+    }
+  }
+}
+
+.typewriter__cursor {
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 0.9s steps(1) infinite;
+}
+
+.portrait {
+  --size: 300px;
+  --frame: 236px;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  animation: portrait-float 8s ease-in-out infinite;
+
+  @include sm {
+    --size: 380px;
+    --frame: 300px;
+  }
+
+  @include lg {
+    --size: 400px;
+    --frame: 310px;
+
+    translate: 0 -10%;
+  }
+
+  @media (min-width: 1280px) {
+    --size: 440px;
+    --frame: 340px;
+
+    translate: -8% -10%;
+  }
+
+  &__glow {
+    position: absolute;
+    inset: -12%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, accent-2(0.22), transparent 62%),
+      radial-gradient(circle at 60% 40%, accent(0.12), transparent 55%);
+    filter: blur(30px);
+  }
+
+  &__orbit {
+    position: absolute;
+    inset: 2%;
+    border: 1px dashed accent(0.3);
+    border-radius: 50%;
+    animation: spin 26s linear infinite;
+  }
+
+  &__node {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow:
+      0 0 12px var(--accent),
+      0 0 26px accent(0.6);
+  }
+
+  &__frame {
+    position: relative;
+    z-index: 1;
+    width: var(--frame);
+    height: var(--frame);
+    padding: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14),
+      accent(0.4),
+      accent-2(0.45),
+      rgba(255, 255, 255, 0.06)
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 35px 100px rgba(0, 0, 0, 0.6),
+      0 0 55px accent(0.14),
+      0 0 90px accent-2(0.14);
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+      object-position: 55% 28%;
+      filter: saturate(0.92) contrast(1.06);
+    }
+  }
+
+  &__sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.22) 50%, transparent 62%);
+    transform: translateX(-120%);
+    animation: portrait-sheen 7s ease-in-out infinite 2s;
+  }
+}
+
+.hero-chip {
+  position: absolute;
+  top: calc(50% + 48% * sin(var(--angle)));
+  left: calc(50% + 48% * cos(var(--angle)));
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  width: max-content;
+  white-space: nowrap;
+  translate: -50% -50%;
+  animation: chip-float 6s ease-in-out infinite;
+
+  svg {
+    flex-shrink: 0;
+    color: var(--chip-color);
+    font-size: 0.95rem;
+  }
+
+  &--a {
+    --angle: -148deg;
+  }
+
+  &--b {
+    --angle: 8deg;
+    animation-delay: -2s;
+  }
+
+  &--c {
+    --angle: 124deg;
+    animation-delay: -4s;
+  }
+
+  @include below-md {
+    font-size: 0.64rem;
+    padding: 6px 10px;
+  }
+}
+
+@keyframes hero-sheen {
+  0%,
+  20% {
+    background-position: 0% 50%;
+  }
+
+  50%,
+  70% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes portrait-sheen {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes chip-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+}

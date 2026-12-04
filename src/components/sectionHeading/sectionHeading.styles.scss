@@ -1,0 +1,55 @@
+@use "../../styles/tokens" as *;
+
+.section-heading {
+  margin-bottom: 44px;
+
+  @include md {
+    margin-bottom: 56px;
+  }
+
+  &--center {
+    text-align: center;
+
+    .section-heading__subtitle {
+      margin-inline: auto;
+    }
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-shadow: 0 0 18px accent(0.35);
+  }
+
+  &__cursor {
+    margin-left: -2px;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  &__title {
+    max-width: 820px;
+    margin-top: 16px;
+    font-size: clamp(2rem, 4.6vw, 3.3rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  &--center &__title {
+    margin-inline: auto;
+  }
+
+  &__subtitle {
+    max-width: 620px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+}

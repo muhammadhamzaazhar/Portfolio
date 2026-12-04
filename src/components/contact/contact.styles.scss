@@ -1,139 +1,313 @@
-.contact_form {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  background: #fff;
-  padding: 2rem;
-  border-radius: 15px;
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
-  gap: 2rem;
-  overflow: hidden;
+@use "../../styles/tokens" as *;
 
-  @media screen and (max-width: 700px) {
-    grid-template-columns: 1fr;
+.contact {
+  &__layout {
+    display: grid;
+    gap: 44px;
+
+    @include lg {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 56px;
+      align-items: start;
+    }
   }
 
-  .contact_left_container {
-    @media screen and (max-width: 700px) {
-      margin-right: 30px;
-      padding-right: 10px;
-    }
+  &__eyebrow {
+    color: color-mix(in srgb, var(--accent-2) 70%, #fff);
+    @include mono-label;
+  }
 
-    h3 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-    }
+  &__title {
+    margin-top: 16px;
+    font-size: clamp(2rem, 4.4vw, 2.9rem);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
 
-    .contact_text {
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
-      text-align: justify;
+  &__text {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
 
-      @media screen and (max-width: 700px) {
-        font-size: 0.8rem;
-      }
-    }
+  &__channels {
+    display: grid;
+    gap: 12px;
+    margin-top: 32px;
 
-    .contact_left {
+    a,
+    div {
       display: flex;
       align-items: center;
-      margin-top: 1rem;
-
-      .icon {
-        width: 50px;
-        height: 50px;
-        background: #00b4d8;
-        color: #fff;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 50%;
-        margin-right: 1rem;
-      }
-
-      p {
-        font-size: 0.85rem;
-      }
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      font-size: 0.95rem;
+      word-break: break-word;
+      transition:
+        border-color 0.25s ease,
+        background 0.25s ease;
     }
 
-    .social_icons {
-      display: flex;
-      margin-top: 1rem;
+    a:hover {
+      border-color: accent(0.4);
+      background: accent(0.04);
+    }
 
-      div {
-        margin-right: 1rem;
-        cursor: pointer;
-
-        &:hover {
-          opacity: 0.5;
-        }
-
-        svg {
-          font-size: 1.3rem;
-          color: #212529;
-        }
-      }
+    small {
+      display: block;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
   }
 
-  .contact_right_container {
-    h3 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
+  &__channel-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: accent(0.08);
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 26px;
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+
+      @include hover {
+        color: var(--accent);
+        border-color: accent(0.45);
+        transform: translateY(-3px);
+      }
+    }
+  }
+}
+
+.contact-panel {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  padding: clamp(22px, 4vw, 40px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0, accent-2(0.15), transparent 38%),
+    linear-gradient(145deg, rgba(16, 17, 21, 0.95), rgba(6, 7, 9, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 35px 100px rgba(0, 0, 0, 0.4);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(120deg, transparent 20%, accent(0.03), transparent 62%);
+  }
+
+  > * {
+    position: relative;
+  }
+
+  &__needs {
+    border: 0;
+    min-width: 0;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  &__row {
+    display: grid;
+    gap: 22px;
+
+    @include md {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__note {
+    color: var(--muted);
+    font-size: 0.88rem;
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: accent(0.35);
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__submit {
+    min-width: 170px;
+  }
+}
+
+.need-chip {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+
+  @include hover {
+    color: var(--text);
+    border-color: accent(0.4);
+  }
+
+  &.is-active {
+    border-color: var(--accent);
+    background: accent(0.1);
+    color: var(--accent);
+  }
+}
+
+.field {
+  display: grid;
+  gap: 10px;
+
+  &__label {
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.45);
+    color: var(--text);
+    font-size: 0.96rem;
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.28);
     }
 
-    form {
-      .row {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 0.5rem;
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
 
-        @media screen and (max-width: 700px) {
-          margin-right: 30px;
-          padding-right: 10px;
-        }
+    &:focus {
+      border-color: var(--accent);
+      background: rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 0 4px accent(0.12);
+    }
 
-        input {
-          border: none;
-          outline: none;
-          margin-bottom: 0.5rem;
-          padding: 1rem 1.5rem;
-          background: #f3f3f3;
-          border-radius: 5px;
-          font-size: 0.85rem;
-          font-family: "Poppins";
-        }
+    &--area {
+      min-height: 150px;
+      resize: vertical;
+    }
+  }
+}
 
-        textarea {
-          border: none;
-          outline: none;
-          margin-bottom: 0.5rem;
-          padding: 1rem 1.5rem;
-          background: #f3f3f3;
-          border-radius: 5px;
-          resize: none;
-          min-height: 150px;
-          font-size: 0.85rem;
-          font-family: "Poppins";
-        }
-      }
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-top-color: #00090c;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
 
-      .btn {
-        margin-top: 1rem;
-        background: linear-gradient(to right, #5bb8ca, #bd8de4);
-        padding: 0.65rem 1rem;
-        border-radius: 10px;
-        font-size: 0.85rem;
-        width: 4.2rem;
-        color: #fff;
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 32px);
+  padding: 14px 18px;
+  border: 1px solid;
+  border-radius: 12px;
+  background: rgba(8, 10, 12, 0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  font-size: 0.92rem;
 
-        &:hover {
-          background: linear-gradient(to left, #5bb8ca, #bd8de4);
-          border-color: transparent;
-        }
-      }
+  svg {
+    flex: none;
+    font-size: 1.15rem;
+  }
+
+  &--success {
+    border-color: accent(0.45);
+    color: var(--text);
+
+    svg {
+      color: var(--accent);
+    }
+  }
+
+  &--error {
+    border-color: rgba(255, 99, 99, 0.5);
+    color: var(--text);
+
+    svg {
+      color: #ff7070;
     }
   }
 }

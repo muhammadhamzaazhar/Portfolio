@@ -56,16 +56,25 @@ import { VapiLogo, RetellLogo } from "../components/icons/brandLogos";
 import portrait from "../assets/portfolio.jpeg";
 import goHighLevelIcon from "../assets/gohighlevel.webp";
 
-import webCampaignManager from "../assets/web-campaign-manager.png";
-import webQuoteM8 from "../assets/web-quote-m8.png";
-import webRestaurantAi from "../assets/web-restaurant-ai.png";
-import webEcommerce from "../assets/web-ecommerce-app.png";
+import webCampaignManager from "../assets/web-campaign-manager.jpg";
+import campaignManagerCard from "../assets/campaign-manager-card-v2.jpg";
+import webQuoteM8 from "../assets/web-quote-m8.jpg";
+import quoteM8Card from "../assets/quotem8-card.jpg";
+import webRestaurantAi from "../assets/web-restaurant-ai.jpg";
+import ringRecepCard from "../assets/ringrecep-card.jpg";
+import webEcommerce from "../assets/web-ecommerce-app.jpg";
+import meetingWithTeacherCard from "../assets/meetingwithteacher-card.jpg";
+import meetingWithTeacherCover from "../assets/meetingwithteacher-cover.jpg";
 
-import aiDeepfake from "../assets/ai-deepfake-video-detection.png";
+import aiDeepfake from "../assets/ai-deepfake-video-detection.jpg";
+import skintegrityCard from "../assets/skintegrity-card.jpg";
 import aiLungs from "../assets/ai-lungs-disease-detection.jpg";
 import aiMitotic from "../assets/ai-mitotic-cell-classification.jpg";
 import aiArabic from "../assets/ai-arabic-sentiment-analysis.jpg";
-import aiPersona from "../assets/ai-persona.png";
+import aiPersona from "../assets/ai-persona.jpg";
+import aiPersonaCard from "../assets/ai-persona-card.jpg";
+import phishDeskCard from "../assets/phishdesk-card.jpg";
+import phishDeskCover from "../assets/phishdesk-cover.jpg";
 
 import videoPipelineCard from "../assets/automation-ai-video-pipeline-card.jpg";
 import videoPipelineCover from "../assets/automation-ai-video-pipeline-cover.jpg";
@@ -245,7 +254,8 @@ export const projects = [
     summary:
       "An AI receptionist and quoting platform for trades businesses: it answers new enquiries, takes job details and sends quotes or invoices in minutes, not hours.",
     tags: ["SaaS", "AI Receptionist", "Voice AI", "Dashboard"],
-    image: webQuoteM8,
+    image: quoteM8Card,
+    cover: webQuoteM8,
     live: "https://quotem8.ai/",
     description:
       "QuoteM8 gives tradespeople an AI receptionist that answers new enquiries, captures job details and sends quotes or invoices while they're out on the job. Behind it sits a full business dashboard covering quotes, invoices, the AI call agent and the services catalogue, with weekly stats on quotes created and invoices collected.",
@@ -258,7 +268,8 @@ export const projects = [
     summary:
       "Final-year thesis: a deep neural network that flags deepfakes by combining optical artifacts with Transdermal Optical Imaging (blood-flow) features, served through a web app.",
     tags: ["PyTorch", "Vision Transformers", "Next.js", "Supabase"],
-    image: aiDeepfake,
+    image: skintegrityCard,
+    cover: aiDeepfake,
     live: "https://skintegrity-deepfake-detection.vercel.app/",
     github: "https://github.com/muhammadhamzaazhar/DeepFake-Video-Detection",
     description: [
@@ -292,7 +303,8 @@ export const projects = [
     summary:
       "Upload a CSV, connect a VAPI account and launch AI voice-calling campaigns with scheduling, retry logic and live per-call status tracking.",
     tags: ["SaaS", "Vapi", "Voice AI", "Scheduling"],
-    image: webCampaignManager,
+    image: campaignManagerCard,
+    cover: webCampaignManager,
     live: "https://campaign-manager-frontend-3fqp.onrender.com/",
     description:
       "Campaign Manager turns a contact list into an outbound AI calling campaign. Users upload a CSV of contacts, connect their VAPI account and launch automated voice calls, run now or scheduled for later, with retry logic for unanswered numbers and a live view of every call's status (answered, in progress, queued, no answer) plus campaign totals for calls placed, answered and booked.",
@@ -343,7 +355,8 @@ export const projects = [
     summary:
       "RingRecep: a 24/7 AI phone receptionist for restaurants that answers in the owner's voice, takes reservations, reads the menu and forwards messages.",
     tags: ["SaaS", "Voice AI", "Reservations", "Onboarding"],
-    image: webRestaurantAi,
+    image: ringRecepCard,
+    cover: webRestaurantAi,
     live: "https://restaurant-ai-frontend-2cy7.onrender.com/",
     description:
       "RingRecep lets a restaurant spin up its own AI phone receptionist in minutes. The receptionist answers every call in the owner's voice, takes reservations, reads out the menu and forwards messages, so no booking is lost when the team is busy. The product covers marketing site, self-serve onboarding and the live call experience.",
@@ -388,6 +401,21 @@ export const projects = [
     },
   },
   {
+    id: "meeting-with-teacher",
+    category: "web",
+    title: "Meeting With Teacher",
+    summary:
+      "VivaBot: an AI meeting assistant for vivas, thesis defences, supervisor meetings and job interviews that listens live and suggests answers drawn from your own thesis, notes or CV.",
+    tags: ["React", "OpenAI", "Deepgram", "WebRTC"],
+    image: meetingWithTeacherCard,
+    cover: meetingWithTeacherCover,
+    live: "https://meetingwithteacher.com/",
+    description: [
+      "Meeting With Teacher (VivaBot) is an AI assistant for the conversations students and job seekers prepare hardest for: viva and thesis defences, supervisor meetings, admission interviews and job interviews. Users upload their thesis, notes or CV once and share their Zoom, Teams or Google Meet audio; the assistant detects each question as it's asked and shows a suggested answer grounded in their own documents. A mock interview mode asks realistic academic and job questions with instant feedback, and every session ends with a transcript, the questions asked and downloadable notes.",
+      "I worked on phase 1 as an AI Engineer Intern at EGeeks Global, within a cross-functional team. I built React UI components for real-time interaction and feedback, integrated the OpenAI API to generate mock interviews and Deepgram for real-time transcription during live sessions, and researched lip-sync and video generation models (MuseTalk, Wav2Lip, Wan2.1, Hallo3) alongside real-time avatar streaming over WebRTC with HeyGen, Anam, Tavus and D-ID.",
+    ],
+  },
+  {
     id: "arabic-sentiment",
     category: "ai",
     title: "Arabic Sentiment Analysis",
@@ -426,7 +454,8 @@ export const projects = [
     summary:
       "Real-time emotive digital persona built on Anam AI: talk or type, and a lifelike avatar replies in natural speech with synchronized facial expressions.",
     tags: ["Anam AI", "Real-time Video", "Speech", "Node.js"],
-    image: aiPersona,
+    image: aiPersonaCard,
+    cover: aiPersona,
     live: "https://anam-ai-persona.vercel.app/",
     github: "https://github.com/muhammadhamzaazhar/Anam-AI-Persona",
     description:
@@ -463,6 +492,21 @@ export const projects = [
     github: "https://github.com/muhammadhamzaazhar/e-commerce-app",
     description:
       "A clothing e-commerce storefront built with React and Redux. Shoppers can browse categories and collections, add products to a cart that keeps its state across pages, and sign in to their account.",
+  },
+  {
+    id: "phishdesk",
+    category: "ai",
+    title: "PhishDesk",
+    summary:
+      "A phishing investigation platform for security teams: an XGBoost and DistilBERT ensemble scores each email and explains why, and flagged emails open cases backed by a tamper-evident audit log.",
+    tags: ["DistilBERT", "XGBoost", "Explainable AI", "FastAPI"],
+    image: phishDeskCard,
+    cover: phishDeskCover,
+    description: [
+      "PhishDesk helps a security team catch phishing emails and keep a verifiable record of how each one was handled. Emails arrive by paste, as an uploaded .eml file, or straight from an organisation inbox watched over read-only IMAP. Each one is cleaned (HTML reduced to visible text, every link collected and links whose text hides a different domain flagged), stored with a SHA-256 fingerprint, then scored by two models: XGBoost over TF-IDF words plus hand-built warning signs such as urgency language, IP-address links and lookalike domains, and DistilBERT, which reads the email for meaning. Their average gives a Legitimate, Suspicious or Phishing verdict.",
+      "Every verdict is explained. XGBoost's per-feature contributions instantly highlight the words that pushed the score up or down and list the warning signs, while a deeper LIME explanation of the DistilBERT score runs as a background job on a separate Modal worker with live progress in the UI.",
+      "Suspicious and phishing emails open a case that follows a fixed review path (Open, Under review, Confirmed phishing or False alarm, Closed) with assignment, append-only notes, a timeline and a PDF report with defanged links; confirming phishing first re-checks the stored email against its original fingerprint. Every action lands in an append-only, hash-chained audit log that admins can verify end to end, and Viewer, Analyst and Admin roles are enforced on every API request. Built with Next.js and TypeScript on Vercel, FastAPI on Modal and Supabase PostgreSQL.",
+    ],
   },
   {
     id: "local-booster",

@@ -70,6 +70,7 @@ import aiDeepfake from "../assets/ai-deepfake-video-detection.jpg";
 import skintegrityCard from "../assets/skintegrity-card.jpg";
 import aiLungs from "../assets/ai-lungs-disease-detection.jpg";
 import aiMitotic from "../assets/ai-mitotic-cell-classification.jpg";
+import diabeticRetinopathyCard from "../assets/diabetic-retinopathy-card.jpg";
 import aiArabic from "../assets/ai-arabic-sentiment-analysis.jpg";
 import aiPersona from "../assets/ai-persona.jpg";
 import aiPersonaCard from "../assets/ai-persona-card.jpg";
@@ -526,6 +527,27 @@ export const projects = [
       quote:
         "Before this, every call that came in after hours was a lead we simply lost. Now our assistant answers around the clock, knows which of our three products the caller is asking about, and books the demo right there on the call. Our reps walk in each morning to a calendar that's already filling itself. It's been one of the best operational decisions we've made.",
     },
+  },
+  {
+    id: "diabetic-retinopathy",
+    category: "ai",
+    title: "Diabetic Retinopathy Detection",
+    summary:
+      "Five-grade diabetic retinopathy classification from retinal fundus photos, comparing ImageNet CNNs, DINOv2 and the retina-pretrained RETFound on a rebuilt, leak-free multi-source dataset.",
+    tags: ["PyTorch", "RETFound", "Medical Imaging", "Grad-CAM"],
+    image: diabeticRetinopathyCard,
+    cover: diabeticRetinopathyCard,
+    github:
+      "https://github.com/muhammadhamzaazhar/Diabetic-Retinopathy-Detection-Using-Retina-Fundus-Images",
+    metrics: [
+      { value: "0.965", label: "Referable-DR AUC" },
+      { value: "0.879", label: "Test QWK" },
+      { value: "24.7k", label: "Fundus images" },
+    ],
+    description: [
+      "A research project on grading diabetic retinopathy from a single fundus photo into five severity levels (No DR, Mild, Moderate, Severe, Proliferative), where grade 2 and above needs referral to an eye specialist. It tests whether retina-specific pretraining beats natural-image pretraining, comparing EfficientNet-B3, ConvNeXt-Small, DINOv2 ViT-B/L and RETFound, first on APTOS 2019 and then on a 24,740-image multi-source set combining APTOS, DDR, EyePACS, IDRiD and Messidor. The published multi-source split leaked augmented copies of the same retina across splits, so it was rebuilt with one image per eye and every eye and patient kept to a single split.",
+      "Training crops each image to the retina and uses heavy augmentation, class-balanced sampling, an ordinal SORD loss, gradual unfreezing and layer-wise learning-rate decay, EMA weights and test-time augmentation, with 5-fold grouped cross-validation and thresholds tuned only on out-of-fold data. On the leak-free 3,524-image test set RETFound is the best single model (QWK 0.880), and a weighted ensemble with the two CNNs reaches 0.752 macro-F1 and 0.965 referable-DR AUC, checked with bootstrap confidence intervals, McNemar's test and Grad-CAM.",
+    ],
   },
   {
     id: "in-green-polska",

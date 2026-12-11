@@ -71,6 +71,8 @@ import skintegrityCard from "../assets/skintegrity-card.jpg";
 import aiLungs from "../assets/ai-lungs-disease-detection.jpg";
 import aiMitotic from "../assets/ai-mitotic-cell-classification.jpg";
 import diabeticRetinopathyCard from "../assets/diabetic-retinopathy-card.jpg";
+import hotspotInspectionCard from "../assets/hotspot-inspection-card.jpeg";
+import hotspotInspectionCover from "../assets/hotspot-inspection-cover.jpg";
 import aiArabic from "../assets/ai-arabic-sentiment-analysis.jpg";
 import aiPersona from "../assets/ai-persona.jpg";
 import aiPersonaCard from "../assets/ai-persona-card.jpg";
@@ -567,6 +569,27 @@ export const projects = [
       quote:
         "The hard part for us was never the sale - it was reaching the right person and walking away with details we could actually use. Now the calls get worked through at a volume we could never manage by hand, the common objections get the same solid answer every time, and what lands on my desk is a clean contact: name, phone, email, and when to call back. My team only picks up the phone when there's a genuine opportunity already waiting for them, so they spend their time preparing offers instead of chasing receptionists.",
     },
+  },
+  {
+    id: "thermal-hotspot-inspection",
+    category: "ai",
+    title: "Thermal Hotspot Inspection",
+    summary:
+      "Finds overheating electrical equipment in FLIR thermal images and matches each hotspot to the substation equipment a custom YOLOv8 model detects in the photo.",
+    tags: ["YOLOv8", "Thermal Imaging", "Object Detection", "FastAPI", "Next.js"],
+    image: hotspotInspectionCard,
+    cover: hotspotInspectionCover,
+    github:
+      "https://github.com/muhammadhamzaazhar/Thermal-Hotspot-Inspection-And-Object-Detection",
+    metrics: [
+      { value: "0.72", label: "Test mAP50" },
+      { value: "0.47", label: "Test mAP50-95" },
+      { value: "15", label: "Equipment classes" },
+    ],
+    description: [
+      "An inspection tool for substations built around the FLIR C5 thermal camera. It reads per-pixel temperatures from the radiometric JPG, flags abnormally hot regions, aligns the thermal image with the camera's optical photo, detects equipment such as breakers, disconnect switches, insulators, lightning arresters and transformers, and reports which piece of equipment each hotspot sits on. Hotspots are found either with a fixed temperature threshold or, by default, adaptively as pixels several standard deviations above the scene median, with defaults based on NETA infrared inspection criteria.",
+      "Equipment detection uses a YOLOv8m model trained at 1280 px on a 15-class substation equipment dataset, reaching 0.72 mAP50 and 0.47 mAP50-95 on the held-out test set, with Grounding DINO and YOLO-World available as alternatives. Images arrive through a watched FLIR Ignite Sync folder or are uploaded to a Next.js app, which calls a FastAPI backend that streams each stage of the inspection back as it completes.",
+    ],
   },
   {
     id: "abu-taxi",
